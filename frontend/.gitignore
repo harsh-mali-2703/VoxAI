@@ -47,3 +47,5 @@ Thumbs.db
 # Temporary audio files
 *.wav
 *.mp3
+# Downloaded TTS voice models
+backend/voices/

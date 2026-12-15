@@ -1,4 +1,7 @@
-# Python
+
+# ==============================
+# PYTHON
+# ==============================
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -6,43 +9,66 @@ build/
 dist/
 wheels/
 
-# Virtual environments
+# Python virtual environments
 .venv/
 venv/
 env/
 
-# Node.js
-node_modules/
-
-# Next.js
-.next/
-out/
-.vercel/
-
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
-
-# Logs
-*.log
-npm-debug.log*
-
-# Databases
-*.db
-*.sqlite3
-
-# Testing
+# Python testing
 .pytest_cache/
 .coverage
 htmlcov/
 
-# IDE and OS
+# ==============================
+# NODE.JS / NEXT.JS
+# ==============================
+node_modules/
+.next/
+out/
+.vercel/
+
+# ==============================
+# ENVIRONMENT VARIABLES / SECRETS
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# LOGS
+# ==============================
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# ==============================
+# DATABASES
+# ==============================
+*.db
+*.sqlite3
+
+# ==============================
+# VOICE MODELS
+# ==============================
+*.onnx
+
+# ==============================
+# GENERATED AUDIO
+# ==============================
+*.wav
+*.mp3
+
+# ==============================
+# IDE / OS
+# ==============================
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 
-# Temporary audio
-*.wav
-*.mp3
+# ==============================
+# BUILD / TEMPORARY FILES
+# ==============================
+*.tmp
+*.temp
+.cache/

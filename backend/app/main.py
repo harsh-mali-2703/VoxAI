@@ -270,8 +270,8 @@ async def chat(request: ChatRequest):
         raise HTTPException(
             status_code=503,
             detail=(
-                "Cannot connect to Ollama. "
-                "Please make sure Ollama is running."
+                "Unable to connect to the Groq API. "
+                "Please check your GROQ_API_KEY and internet connection."
             )
         )
 

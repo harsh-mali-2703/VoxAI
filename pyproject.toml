@@ -1,10 +1,10 @@
 [project]
 name = "voxai"
 version = "0.1.0"
-description = "A multilingual AI personal voice assistant powered by Ollama, LangGraph, Faster-Whisper, and Piper TTS"
+description = "A multilingual AI personal voice assistant powered by Groq, LangGraph, Faster-Whisper, and Piper TTS"
 readme = "README.md"
 authors = [
-    { name = "Harsh Mali", email = "harsh.m.mali@example.com" }
+    { name = "Harsh Mali", email = "harsh.m.mali@gmail.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [

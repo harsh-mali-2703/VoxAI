@@ -87,19 +87,18 @@ class TTSRequest(BaseModel):
     language: str = "English"
 
 
+
 # ==============================
 # FASTER-WHISPER MODEL
 # ==============================
 
 whisper_model = WhisperModel(
-    "small",
-    device="cpu",
-    compute_type="int8",
+    settings.WHISPER_MODEL,
+    device=settings.WHISPER_DEVICE,
+    compute_type=settings.WHISPER_COMPUTE_TYPE,
     cpu_threads=4,
     num_workers=1
 )
-
-
 # ==============================
 # CHAT REQUEST STRUCTURE
 # ==============================

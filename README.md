@@ -1,14 +1,14 @@
 # VoxAI – Multilingual AI Personal Voice Assistant
 
-**VoxAI** is an AI-powered personal voice assistant that enables natural interaction through voice and text. It combines speech recognition, locally running large language models, AI agent workflows, and text-to-speech technology to provide an interactive assistant experience.
+**VoxAI** is an AI-powered personal voice assistant that enables natural interaction through voice and text. It combines speech recognition, cloud-based large language models, AI agent workflows, and text-to-speech technology to provide an interactive assistant experience.
 
-Built with **Next.js, FastAPI, Ollama, LangGraph, Faster-Whisper, and Piper TTS**, VoxAI can understand spoken input, generate contextual responses, execute tools when needed, and communicate through synthesized speech.
+Built with **Next.js, FastAPI, Groq, LangGraph, Faster-Whisper, and Piper TTS**, VoxAI can understand spoken input, generate contextual responses, execute tools when needed, and communicate through synthesized speech.
 
 ## ✨ Features
 
 - **Voice Interaction:** Communicate with VoxAI using microphone input or text.
 - **Speech Recognition:** Converts spoken input into text using Faster-Whisper.
-- **AI-Powered Responses:** Generates responses using locally running LLMs through Ollama.
+- **AI-Powered Responses:** Generates responses using Groq's hosted LLM API.
 - **AI Agent Workflow:** Uses LangGraph to manage agent execution and tool-calling workflows.
 - **Tool Calling:** Allows the AI agent to invoke tools when required:
   - Calculator – evaluates mathematical expressions.
@@ -28,10 +28,10 @@ Built with **Next.js, FastAPI, Ollama, LangGraph, Faster-Whisper, and Piper TTS*
 | Frontend | Next.js, React, JavaScript |
 | Styling | CSS, Tailwind CSS |
 | Backend | Python, FastAPI |
-| AI / LLM | Ollama |
-| Language Model | Llama 3.2 (3B) |
+| AI / LLM Provider | Groq |
+| Language Model | GPT-OSS 120B |
 | AI Agent Framework | LangGraph |
-| LLM Integration | LangChain |
+| LLM Integration | LangChain, LangChain OpenAI |
 | Speech-to-Text | Faster-Whisper |
 | Text-to-Speech | Piper TTS |
 | Web Search | DDGS |
@@ -46,7 +46,7 @@ VoxAI follows a frontend-backend architecture.
 2. FastAPI exposes endpoints for chat, speech recognition, and speech generation.
 3. Faster-Whisper converts uploaded audio into text.
 4. LangGraph manages the AI agent workflow and tool execution.
-5. Ollama runs the local LLM and generates responses.
+5. Groq provides access to the GPT-OSS 120B language model for generating responses.
 6. Piper TTS generates speech from the assistant's response.
 
 ## 📁 Project Structure
@@ -103,7 +103,7 @@ Make sure you have installed:
 - Python 3.12
 - Node.js and npm
 - uv
-- Ollama
+- A Groq API key
 
 ### 1. Clone the Repository
 
@@ -112,23 +112,31 @@ git clone https://github.com/harsh-mali-2703/VoxAI.git
 cd VoxAI
 ```
 
-### 2. Configure Ollama
+### 2. Configure Groq API
 
-Make sure Ollama is installed and running.
-
-Download the configured model:
-
-```bash
-ollama pull llama3.2:3b
-```
-
-### 3. Backend Setup
+Create an API key through the [Groq Console](https://console.groq.com/keys).
 
 Navigate to the backend directory:
 
 ```bash
 cd backend
 ```
+
+Create a `.env` file inside the `backend` directory and add:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+```
+
+Replace `your_groq_api_key` with your actual API key.
+
+**Important:** Keep your API key private. Never commit your `.env` file to GitHub.
+
+VoxAI uses the `openai/gpt-oss-120b` model through Groq's OpenAI-compatible API.
+
+### 3. Backend Setup
+
+Make sure you are inside the `backend` directory.
 
 Install the Python dependencies:
 
@@ -217,29 +225,4 @@ VoxAI uses an AI agent workflow to process user requests.
 1. **Voice Input:** The user speaks through the microphone or enters a text message.
 2. **Speech Recognition:** Faster-Whisper converts audio into text.
 3. **Agent Processing:** LangGraph manages the agent workflow and determines whether a tool is needed.
-4. **Tool Execution:** The agent can invoke available tools such as the calculator, web search, and date/time utility.
-5. **AI Response:** Ollama generates a response using the conversation context and available tool results.
-6. **Speech Generation:** Piper TTS converts the generated response into audio.
-7. **Voice Output:** The frontend plays the synthesized speech.
-
-## 🚀 Future Improvements
-
-- Improve multilingual speech recognition accuracy.
-- Enhance conversation context and memory management.
-- Add more tools and external integrations.
-- Introduce additional voice models and language support.
-- Improve response speed and overall agent performance.
-
-## 👨‍💻 Author
-
-**Harsh Mali**
-
-- GitHub: [@harsh-mali-2703](https://github.com/harsh-mali-2703)
-- LinkedIn: [Harsh Mali](https://www.linkedin.com/in/harsh-mali-14597928a/)
-- Email: harsh.m.mali@gmail.com
-
----
-
-⭐ If you find this project interesting, consider giving the repository a star!
-
-**VoxAI – Making AI interaction more natural through voice.**
+4. **Tool Execution:** The agent can invoke available tools such as the calculator, web search, and
